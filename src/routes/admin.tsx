@@ -10,13 +10,15 @@ import { useAdmin } from "@/hooks/useAdmin";
 import { ProductEditor } from "@/components/admin/ProductEditor";
 import { ReviewsPanel } from "@/components/admin/ReviewsPanel";
 import { deleteOwnProduct } from "@/lib/own";
+import { OffersPanel } from "@/components/admin/OffersPanel";
+import { WatermarkedImage } from "@/components/site/WatermarkedImage";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: pageMeta("Admin", "Store admin", { noindex: true }) }),
   component: Admin,
 });
 
-type Tab = "products" | "reviews" | "messages";
+type Tab = "products" | "reviews" | "offers" | "messages";
 
 function Admin() {
   const auth = useAdmin();
@@ -44,13 +46,14 @@ function Admin() {
         </div>
         <button onClick={async () => { await supabase.auth.signOut(); navigate({ to: "/" }); }} className="flex items-center gap-2 border border-border px-4 py-2 text-sm uppercase"><LogOut className="h-4 w-4" /> Sign out</button>
       </div>
-      <div className="mb-8 flex gap-px bg-border">
-        {(["products", "reviews", "messages"] as const).map((t) => (
+      <div className="mb-8 grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+        {(["products", "reviews", "offers", "messages"] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)} className={`flex-1 py-3 font-display text-base ${tab === t ? "bg-primary text-primary-foreground" : "bg-background"}`}>{t}</button>
         ))}
       </div>
       {tab === "products" && <ProductsPanel />}
       {tab === "reviews" && <ReviewsPanel />}
+      {tab === "offers" && <OffersPanel />}
       {tab === "messages" && <MessagesPanel />}
     </div>
   );
@@ -104,7 +107,7 @@ function ProductsPanel() {
       <div className="divide-y divide-border border border-border">
         {list.slice(0, shown).map((p) => (
           <div key={p.id} className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 p-3 hover:bg-card">
-            <div className="h-14 w-14 bg-muted">{p.images[0] && <img src={thumbUrl(p.images[0].url, 120)} alt="" loading="lazy" className="h-full w-full object-cover" />}</div>
+            <div className="h-14 w-14 bg-muted">{p.images[0] && <WatermarkedImage src={thumbUrl(p.images[0].url, 120)} alt="" loading="lazy" className="h-full w-full object-cover" />}</div>
             <button onClick={() => setEditing(p)} className="min-w-0 text-left">
               <p className="truncate font-semibold">{p.title}</p>
               <p className="text-xs text-muted-foreground">{brandName.get(p.brand_id)} · {priceText(p)} · {p.images.length} photos · {p.own ? <strong className="text-foreground">Only this site</strong> : "Shared with other sites"}</p>

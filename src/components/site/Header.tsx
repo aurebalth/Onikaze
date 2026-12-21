@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { offerLabel, offersQuery, type Offer } from "@/lib/offers";
 import type { NavGroup } from "@/lib/catalog";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/brand";
 import { GROUPS } from "@/lib/groups";
 import { Logo } from "./Logo";
 import { CartButton } from "./CartSheet";
@@ -13,25 +16,32 @@ const PAGES = [
   ["/contact", "Contact"],
 ] as const;
 
-export function Header({ nav }: { nav: NavGroup[] }) {
+export function Header({ nav, initialOffers }: { nav: NavGroup[]; initialOffers: Offer[] }) {
+  const { data: offers = initialOffers } = useQuery(offersQuery());
   const [open, setOpen] = useState(false);
   const groups: NavGroup[] = nav.length ? nav : GROUPS.map((g) => ({ slug: g.slug, name: g.name, count: 0, brands: [] }));
   const close = () => setOpen(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
+      {offers.some((offer) => offer.active) && <div aria-label="Current offers" className="bg-primary px-4 py-2 text-center text-xs text-primary-foreground">
+        {offers.filter((offer) => offer.active).map((offer) => <p key={offer.id} className="break-words py-0.5 font-medium">{offerLabel(offer)}{offer.description && <span className="font-normal"> · {offer.description}</span>}</p>)}
+      </div>}
       <p className="bg-muted px-4 py-1.5 text-center text-xs text-muted-foreground">
-        Shipped worldwide from China · Tracking on every parcel · Order on WhatsApp
+        Shipped worldwide from China · Tracking on every parcel · Order on <span className="text-whatsapp">WhatsApp</span>
       </p>
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <Logo />
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <Logo />
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-whatsapp" aria-label={`WhatsApp ${WHATSAPP_DISPLAY}`}>{WHATSAPP_DISPLAY}</a>
+        </div>
         <nav className="hidden items-center justify-end gap-6 text-sm font-medium lg:flex" aria-label="Pages">
           {PAGES.map(([to, label]) => (
             <Link key={to} to={to} className="text-muted-foreground hover:text-foreground" activeProps={{ className: "text-foreground" }}>{label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <CartButton />
+          <CartButton offers={offers} />
           <button className="grid h-10 w-10 place-items-center rounded-md border border-border lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
