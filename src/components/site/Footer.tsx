@@ -29,7 +29,7 @@ export function Footer() {
           <p className="mt-1 text-sm text-muted-foreground">WhatsApp · 7 days a week</p>
         </div>
       </div>
-      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</div>
+      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">© 2022{SITE_NAME}. All rights reserved.</div>
     </footer>
   );
 }
