@@ -50,7 +50,7 @@ function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-8 md:pt-10">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
-            <h1 className="font-display text-3xl leading-tight md:text-4xl">1:1 sneakers and streetwear, checked and shipped from our warehouse in China</h1>
+            <h1 className="font-display text-3xl leading-tight md:text-4xl">1:1 sneakers & streetwear, checked & shipped from China.</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">See what our customers received before you order.</p>
           </div>
           <div className="flex flex-wrap gap-2">

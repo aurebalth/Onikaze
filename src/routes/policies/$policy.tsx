@@ -17,7 +17,7 @@ const POLICIES = {
       ["Refunds, replacement orders and seized goods", "A customs hold or seizure does not by itself create a promise from ONIKAZE to send a free replacement or reimburse the order, shipping or customs costs. Equally, this policy does not automatically remove any refund, replacement or other remedy that the buyer is entitled to under applicable law or an express written agreement. ONIKAZE’s stated return rule requires the parcel to be sent back to obtain a refund, except where applicable law requires otherwise. If a seizure prevents a return, contact ONIKAZE with the authority’s notice so the situation can be reviewed; do not assume either an automatic refund or an automatic loss of all rights."],
       ["Delivery estimates and authority decisions", "The advertised shipping estimate is an estimate, not a guarantee of customs processing time. Inspection, a request for documents, a dispute or another authority decision may extend the time before a parcel is released or returned. ONIKAZE cannot instruct customs to release a parcel or guarantee that an appeal will succeed. Any compensation or remedy for a delay must be assessed under the order agreement and applicable law. A delivery estimate should not be treated as a promise that an international parcel will be admitted without inspection or extra costs."],
       ["Mandatory rights and seller responsibility", "All cost allocations and limitations in this policy apply only to the extent permitted by applicable law. Nothing here excludes mandatory consumer rights, legal remedies or responsibility that cannot lawfully be excluded. In particular, ONIKAZE does not use this policy to disclaim responsibility for its own unlawful conduct, inaccurate documents, failure to meet an applicable obligation or another breach for which it is legally responsible. Reading this page does not by itself establish a legally effective waiver or agreement. Applicable rights and the terms actually agreed for the order remain relevant."],
-      ["Contact ONIKAZE before payment", "If you have questions about customs costs, admissibility, a seizure notice or how this policy applies to your destination, contact ONIKAZE at mtsvsn6@gmail.com or through our WhatsApp number before payment where possible. Keep the written order confirmation and any customs correspondence. This policy is a draft for review alongside ONIKAZE’s complete sale conditions; it is not country-specific legal advice or a guarantee of customs clearance."],
+      ["Contact ONIKAZE before payment", "If you have questions about customs costs, admissibility, a seizure notice or how this policy applies to your destination, contact ONIKAZE at mtsvsn6@gmail.com or through our WhatsApp number before payment where possible. Keep the written order confirmation and any customs correspondence."],
     ],
   },
   privacy: {
@@ -25,7 +25,6 @@ const POLICIES = {
     sections: [
       ["Information used for your order", "When you contact ONIKAZE or place an order, you may provide your name, contact details, delivery address and order details. These details are used to respond to your request and arrange your order and delivery."],
       ["Your requests", "Contact ONIKAZE to request access to, correction of or deletion of your information. Information that must be retained to meet applicable legal obligations may not be immediately deleted."],
-      ["Details pending confirmation", "This draft still needs the business address, service providers, retention periods and applicable privacy requirements confirmed before it is final."],
     ],
   },
   terms: {
@@ -35,7 +34,6 @@ const POLICIES = {
       ["Ordering", "The bag sends an order request, not a completed payment. Availability, size, price, shipping costs and payment arrangements must be confirmed with ONIKAZE before payment."],
       ["Shipping", "Quality-control photos are provided before dispatch. The advertised delivery estimate is 7–15 business days after dispatch; customs and carrier delays may affect delivery. Ask about any import charges before ordering."],
       ["Your rights", "Nothing in these terms excludes rights that cannot be excluded under applicable consumer law."],
-      ["Details pending confirmation", "The business address and complete sale conditions must be confirmed before this draft is final."],
     ],
   },
   returns: {
@@ -44,7 +42,6 @@ const POLICIES = {
       ["Contact us about your order", "If an item arrives damaged, incorrect or has another issue, contact ONIKAZE with your order details and photos so the issue can be reviewed. Keep the item and packaging while discussing the next steps."],
       ["Refunds require a return", "You must send the parcel back to ONIKAZE to receive a refund, except where applicable law requires otherwise."],
       ["Return instructions", "Contact ONIKAZE for the correct return address before sending an item. The return window, eligibility, return shipping costs and refund timing are awaiting confirmation by the seller."],
-      ["Your rights", "This draft does not remove any mandatory rights under applicable consumer law. It is not a confirmed no-returns policy."],
     ],
   },
 } as const;
@@ -67,7 +64,6 @@ function PolicyPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="font-display text-3xl">{policy.title}</h1>
-      <p className="my-6 rounded-md border border-border bg-muted p-4 text-sm">Draft — business details and policy terms are awaiting confirmation by ONIKAZE.</p>
       <div className="space-y-6">
         {policy.sections.map(([title, text]) => <section key={title}><h2 className="mb-2 font-semibold">{title}</h2><p className="text-sm leading-relaxed text-muted-foreground">{text}</p></section>)}
       </div>
