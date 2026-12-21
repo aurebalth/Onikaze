@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { brandLabel, buildNav, type Brand, type Category } from "@/lib/catalog";
+import { SHARED_REVIEWS_FOLDER, isVideoFile, reviewFolder } from "@/lib/reviews";
+import { OWN_PREFIX, mergeCatalog, ownImagePath } from "@/lib/own";
+
+const brand = (id: string, name: string): Brand => ({ id, name, slug: id, sort_order: 0 });
+const cat = (id: string, brand_id: string, name: string): Category => ({ id, brand_id, name, slug: id, sort_order: 0 });
+
+describe("menu", () => {
+  it("lists under each category only the brands that have products in it", () => {
+    const nav = buildNav(
+      [brand("nike", "nike"), brand("nb", "new_balance"), brand("gucci", "gucci")],
+      [cat("c1", "nike", "shoes"), cat("c2", "nb", "shoes"), cat("c3", "gucci", "bag"), cat("c4", "gucci", "shoes")],
+      [
+        { brand_id: "nike", category_id: "c1" },
+        { brand_id: "nike", category_id: "c1" },
+        { brand_id: "nb", category_id: "c2" },
+        { brand_id: "gucci", category_id: "c3" },
+      ],
+    );
+    expect(nav.map((g) => g.slug)).toEqual(["sneakers", "bags"]);
+    expect(nav[0]?.brands).toEqual([
+      { slug: "nb", name: "New Balance", count: 1 },
+      { slug: "nike", name: "Nike", count: 2 },
+    ]);
+    expect(nav[1]?.brands.map((b) => b.name)).toEqual(["Gucci"]);
+  });
+
+  it("tidies hand-typed brand names", () => {
+    expect(brandLabel("THe north face")).toBe("The North Face");
+    expect(brandLabel("UGG")).toBe("UGG");
+  });
+});
+
+describe("reviews", () => {
+  it("keeps factory and customer reviews in separate folders", () => {
+    expect(reviewFolder("customer")).not.toBe(reviewFolder("factory"));
+  });
+
+  it("recognises videos by file name", () => {
+    expect(isVideoFile("clip.MP4")).toBe(true);
+    expect(isVideoFile("photo.png")).toBe(false);
+  });
+});
+
+describe("content added on this site stays on this site", () => {
+  it("never puts a new review in the folder the other sites read", () => {
+    for (const kind of ["customer", "factory"] as const) {
+      expect(reviewFolder(kind).startsWith(SHARED_REVIEWS_FOLDER)).toBe(false);
+      expect(reviewFolder(kind).startsWith(`${OWN_PREFIX}/`)).toBe(true);
+    }
+  });
+
+  it("stores photos of a new product in this site's own folder", () => {
+    expect(ownImagePath("p1", "a.jpg").startsWith(`${OWN_PREFIX}/`)).toBe(true);
+  });
+
+  it("shows this site's own products first, next to the shared ones, and flags them", () => {
+    const product = (id: string, created_at: string) => ({
+      id, brand_id: "nike", category_id: "c1", title: id, description: null, price: 50, price_label: null,
+      currency: "USD", whatsapp_only: false, sort_order: 0, created_at, images: [], sizes: [], colors: [],
+    });
+    const merged = mergeCatalog(
+      { products: [product("shared", "2026-01-01")], brands: [brand("nike", "nike")], categories: [cat("c1", "nike", "shoes")] },
+      { products: [product("old-own", "2026-02-01"), product("new-own", "2026-03-01")], brands: [brand("mine", "mine")], categories: [] },
+    );
+    expect(merged.products.map((p) => p.id)).toEqual(["new-own", "old-own", "shared"]);
+    expect(merged.products.map((p) => p.own === true)).toEqual([true, true, false]);
+    expect(merged.brands.find((b) => b.id === "mine")?.own).toBe(true);
+    expect(merged.brands.find((b) => b.id === "nike")?.own).toBeUndefined();
+  });
+});
